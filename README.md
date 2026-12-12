@@ -16,7 +16,8 @@ undoes it.
 
 <p align="center"><img src="screenshots/menu.jpg" width="420" alt="Quick Settings menu in frosted glass"><br>Menus are frosted glass too</p>
 
-Wallpapers in the screenshots are not included (they belong to their artists): use your own.
+Wallpapers in the screenshots are not included (they belong to their artists): use your own, or see
+[where they came from](#wallpapers-in-the-screenshots).
 
 ## What you get
 
@@ -90,6 +91,18 @@ Albert's autostart. It prints the commands to remove the packages and icons too.
 - **Copyous updates** replace the patched files: run `./install.sh --no-apt` again, then log out and in.
 - **Wallpapers are not included**: pictures belong to their artists, and the ones in the screenshots are not free to share. Use your own (respecting their copyright), or Ubuntu's built-in ones.
 - Albert can't search individual GNOME Settings pages or switch windows on Wayland.
+
+## Wallpapers in the screenshots
+
+Not included in this repo: they belong to their artists. Where they came from, as far as known:
+
+| Screenshot | Wallpaper | Source |
+|---|---|---|
+| desktop | Blue forest temple | Artist unknown |
+| terminal | Sky ships over clouds | File name matches [WallpaperAccess: Anime Desktop](https://wallpaperaccess.com/anime-desktop) (image 745843) |
+| appearance | Cherry-blossom gate | [wallup.net](https://wallup.net) (credited in the file); file name matches [WallpaperAccess: Anime Desktop](https://wallpaperaccess.com/anime-desktop) (image 746007) |
+| search, menu | Butterfly at night | [wallup.net](https://wallup.net) (credited in the file); file name matches [WallpaperAccess: Anime Desktop](https://wallpaperaccess.com/anime-desktop) (image 745840) |
+| editor-settings | Night scene (behind the glass) | AI image credited to "dreamsofbooks" in the file; source unknown |
 
 ## Credits and licenses
 
