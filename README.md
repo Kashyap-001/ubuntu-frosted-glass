@@ -54,6 +54,22 @@ Then log out and back in once.
 SHA-256 matches the one written in `install.sh`. No Rust needed. If that fails (no internet, not a 64-bit Intel/AMD
 PC), it builds `icon-theme-follow/` with `cargo` when Rust is installed, else uses an equivalent shell version.
 
+## Change the wallpapers
+
+The slideshow rotates the pictures in `~/Pictures/Wallpapers` (Ubuntu's own wallpapers if that folder is empty).
+
+1. Add or delete pictures (`.jpg`, `.png`, `.webp`) in `~/Pictures/Wallpapers`.
+2. Rebuild the slideshow, from the cloned folder:
+
+```bash
+./scripts/make-slideshow                           # ~/Pictures/Wallpapers, 30 minutes each
+./scripts/make-slideshow ~/Pictures/Wallpapers 15  # 15 minutes each
+./scripts/make-slideshow ~/Pictures/Other 60       # another folder, 1 hour each
+```
+
+Each change fades over 5 seconds, on the desktop and the lock screen. One fixed picture instead:
+Settings > Appearance > pick it.
+
 ## Undo
 
 ```bash
@@ -72,7 +88,7 @@ Albert's autostart. It prints the commands to remove the packages and icons too.
   extension; together the additions use about 120 MB of RAM and 0% CPU when idle.
 - **Several keyboard layouts?** Super+Space switches layouts then, so Albert uses Alt+Space.
 - **Copyous updates** replace the patched files: run `./install.sh --no-apt` again, then log out and in.
-- **Wallpapers are not included**: use your own pictures (and respect their copyright).
+- **Wallpapers are not included**: pictures belong to their artists, and the ones in the screenshots are not free to share. Use your own (respecting their copyright), or Ubuntu's built-in ones.
 - Albert can't search individual GNOME Settings pages or switch windows on Wayland.
 
 ## Credits and licenses
