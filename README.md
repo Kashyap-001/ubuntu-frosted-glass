@@ -28,7 +28,7 @@ Wallpapers in the screenshots are not included (they belong to their artists): u
 | **Clipboard (Super+V)** | [Copyous](https://github.com/boerdereinar/copyous): Windows-style history with pinning and images (screenshots included); click pastes. The top-bar button drops the list down under the bar. |
 | **Snappier desktop** | [Just Perfection](https://gitlab.gnome.org/jrahmatzadeh/just-perfection): animations ~40% faster, desktop (not overview) after login. Compact floating dock. |
 | **Light and dark** | Ubuntu's Dark Style button resets icons to Yaru; a tiny watcher (Rust, ~7 MB) puts Colloid back in either mode. |
-| **Wallpaper slideshow** | Put pictures in `~/Pictures/Wallpapers`: they rotate every 30 minutes with a 5-second fade, on the desktop and lock screen. |
+| **Wallpaper slideshow** | Put pictures in `~/Pictures/Wallpapers`: they rotate every 30 minutes with a 5-second fade, on the desktop and lock screen. No pictures? It rotates Ubuntu's own built-in wallpapers instead (dark and colourful ones). Added pictures later? Run `scripts/make-slideshow`. |
 | **Firefox** | Optional [firefox-gnome-theme](https://github.com/rafaelmardojai/firefox-gnome-theme) so Firefox matches the rest (CSS only). |
 
 ## Install
