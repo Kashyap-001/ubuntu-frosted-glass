@@ -11,7 +11,7 @@ undoes it.
 
 | | |
 |---|---|
-| **Frosted glass** | Top bar, dock, menus, notifications, overview and app windows (Terminal, Files, Settings, Software, Text Editor, Calculator, Resources, Clocks, Characters) get a soft frosted blur with a little grain, via [Blur my Shell](https://github.com/aunetx/blur-my-shell). Static blur only: it costs no GPU time while you work. |
+| **Frosted glass** | Top bar, dock, menus, notifications, overview and app windows (Terminal, Files, Settings, Software, Text Editor, Calculator, Resources, Clocks, Characters) get a soft frosted blur with a little grain, via [Blur my Shell](https://github.com/aunetx/blur-my-shell). The top bar uses a stronger, charcoal-tinted glass so its white text stays readable on any wallpaper, bright or black. Static blur only: it costs no GPU time while you work. |
 | **Colours and type** | Dark mode, blue accent, Yaru blue dark theme, [Colloid](https://github.com/vinceliuice/Colloid-icon-theme) icons, [Bibata](https://github.com/ful1e5/Bibata_Cursor) Modern Ice cursor, [IBM Plex Sans](https://github.com/IBM/plex) 10.5. |
 | **Search (Super+Space)** | [Albert](https://github.com/albertlauncher/albert) with a matching *Charcoal Glass* theme: apps, files, calculator (units and currencies), lock/log out/shut down, web search, links, Obsidian notes. A separate app, so it can never crash your desktop. |
 | **Clipboard (Super+V)** | [Copyous](https://github.com/boerdereinar/copyous): Windows-style history with pinning and images (screenshots included); click pastes. The top-bar button drops the list down under the bar. |
