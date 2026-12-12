@@ -211,10 +211,20 @@ fi
 
 # ---------------------------------------------------------------- 9. wallpapers + firefox
 say "9/9 Wallpaper slideshow and Firefox style"
-if find "$HOME/Pictures/Wallpapers" -maxdepth 1 -type f \( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' -o -iname '*.webp' \) 2>/dev/null | grep -q .; then
+pics() { find "$1" -maxdepth 1 \( -type f -o -type l \) \( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' -o -iname '*.webp' \) 2>/dev/null; }
+if [ -n "$(pics "$HOME/Pictures/Wallpapers")" ]; then
     run "$HERE/scripts/make-slideshow" "$HOME/Pictures/Wallpapers" 30
 else
-    echo "  no pictures in ~/Pictures/Wallpapers: wallpaper unchanged (add some, then run scripts/make-slideshow)"
+    # No pictures of your own: rotate Ubuntu's built-in wallpapers (free licence, already installed),
+    # skipping the light and grey ones so they suit the dark glass.
+    SYS=$STATE/ubuntu-wallpapers
+    echo "+ no pictures in ~/Pictures/Wallpapers: slideshow of Ubuntu's own wallpapers (links in $SYS)"
+    if [ "$DRY" = 0 ]; then
+        rm -rf "$SYS"; mkdir -p "$SYS"
+        while read -r f; do ln -s "$f" "$SYS/"; done < <(pics /usr/share/backgrounds | grep -viE 'light|grey|gray' || true)
+        if [ -n "$(pics "$SYS")" ]; then "$HERE/scripts/make-slideshow" "$SYS" 30
+        else echo "  no Ubuntu wallpapers found: wallpaper unchanged"; fi
+    fi
 fi
 if [ "$FIREFOX" = 1 ]; then
     prof=""
