@@ -198,7 +198,8 @@ else
 fi
 if [ "$FIREFOX" = 1 ]; then
     prof=""
-    for base in "$HOME/.mozilla/firefox" "$HOME/.config/mozilla/firefox"; do
+    # Firefox snap (Ubuntu's default) keeps its profiles under ~/snap.
+    for base in "$HOME/.mozilla/firefox" "$HOME/.config/mozilla/firefox" "$HOME/snap/firefox/common/.mozilla/firefox"; do
         ini="$base/installs.ini"; [ -f "$ini" ] || ini="$base/profiles.ini"
         [ -f "$ini" ] || continue
         rel=$(grep -m1 '^Default=' "$ini" | cut -d= -f2-)
