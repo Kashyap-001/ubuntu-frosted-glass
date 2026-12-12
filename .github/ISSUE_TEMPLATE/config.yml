@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Questions, ideas, show your setup
+    url: https://github.com/Kashyap-001/ubuntu-frosted-glass/discussions
+    about: Ask questions or share your screenshots in Discussions.

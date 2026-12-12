@@ -1,0 +1,54 @@
+name: Bug report
+description: Something looks wrong, or the installer failed
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting! Please remove anything personal (user name, file names, network names) from what you paste.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What you did, what you expected, and what happened instead. Screenshots help.
+    validations:
+      required: true
+  - type: input
+    id: ubuntu
+    attributes:
+      label: Ubuntu version
+      description: "Output of: . /etc/os-release; echo $PRETTY_NAME"
+      placeholder: Ubuntu 26.04 LTS
+    validations:
+      required: true
+  - type: input
+    id: gnome
+    attributes:
+      label: GNOME version
+      description: "Output of: gnome-shell --version"
+      placeholder: GNOME Shell 50.1
+    validations:
+      required: true
+  - type: dropdown
+    id: session
+    attributes:
+      label: Session
+      description: "Output of: echo $XDG_SESSION_TYPE"
+      options:
+        - Wayland
+        - X11
+    validations:
+      required: true
+  - type: textarea
+    id: extensions
+    attributes:
+      label: Enabled extensions
+      description: "Output of: gnome-extensions list --enabled"
+      render: text
+  - type: textarea
+    id: install-output
+    attributes:
+      label: Installer output
+      description: Only if the problem started during install.
+      render: text
