@@ -93,12 +93,17 @@ for e in "${EXTS[@]}"; do
     if gnome-extensions info "$e" >/dev/null 2>&1; then
         run gnome-extensions enable "$e"
     else
-        # GNOME asks for confirmation, then installs and starts it without a logout.
         echo "+ install $e from extensions.gnome.org"
-        [ "$DRY" = 1 ] || gdbus call --session --timeout 300 --dest org.gnome.Shell.Extensions \
-            --object-path /org/gnome/Shell/Extensions \
-            --method org.gnome.Shell.Extensions.InstallRemoteExtension "$e" >/dev/null 2>&1 || true
-        [ "$DRY" = 1 ] || gnome-extensions info "$e" >/dev/null 2>&1 || warn "$e was not installed (dialog cancelled?)."
+        if [ "$DRY" = 0 ]; then
+            # Ask GNOME Shell itself: it answers once you clicked Install and the extension runs.
+            out=$(gdbus call --session --timeout 300 --dest org.gnome.Shell --object-path /org/gnome/Shell \
+                --method org.gnome.Shell.Extensions.InstallRemoteExtension "$e" 2>&1) || true
+            case $out in
+                *cancelled*) ;;
+                *) for _ in $(seq 60); do gnome-extensions info "$e" >/dev/null 2>&1 && break; sleep 1; done ;;
+            esac
+            gnome-extensions info "$e" >/dev/null 2>&1 || warn "$e was not installed (${out:-no answer})."
+        fi
     fi
 done
 
@@ -138,11 +143,11 @@ fi
 # ---------------------------------------------------------------- 7. icon watcher
 say "7/9 Icon watcher: keeps Colloid icons when you switch light/dark (Ubuntu resets them to Yaru)"
 BIN=$HOME/.local/bin/icon-theme-follow; got=0
-# 1) Ready-made Rust binary from this repo's v1.0.1 release, refused unless its SHA-256 matches.
-REL=https://github.com/Kashyap-001/ubuntu-frosted-glass/releases/download/v1.0.1/icon-theme-follow-x86_64-linux
-SHA=5c471977860d8b0e58ba69670efe5f54e7158a9c60e407d2e44ccb82d185d330
+# 1) Ready-made Rust binary from this repo's v1.1.0 release, refused unless its SHA-256 matches.
+REL=https://github.com/Kashyap-001/ubuntu-frosted-glass/releases/download/v1.1.0/icon-theme-follow-x86_64-linux
+SHA=26fb4ce7062314b9d3b033e0571c86c3a26680c88b53dc5319c8845154e8d71e
 if [ "$(uname -m)" = x86_64 ]; then
-    echo "+ download the Rust watcher (290 KB) from the v1.0.1 release and check its SHA-256"
+    echo "+ download the Rust watcher (290 KB) from the v1.1.0 release and check its SHA-256"
     if [ "$DRY" = 1 ]; then got=1
     else
         tmp=$(mktemp "$STATE/watcher.XXXXXX")
@@ -206,7 +211,7 @@ if [ "$ALBERT" = 1 ] && command -v albert >/dev/null; then
         new=$(python3 -c "import ast,sys; l=ast.literal_eval(sys.argv[1].replace('@as ','')); l.append(sys.argv[2]); print(l)" "$list" "$KP")
         run gsettings set $MK custom-keybindings "$new"
     fi
-    pgrep -x albert >/dev/null && run albert quit || true
+    pgrep -u "$(id -u)" -x albert >/dev/null && run albert quit || true   # this user's Albert only
     [ "$DRY" = 1 ] || (setsid albert --platform xcb >/dev/null 2>&1 < /dev/null &)
 else
     say "8/9 Albert skipped"

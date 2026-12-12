@@ -10,10 +10,21 @@ set -u
 DARK=Colloid-Dark
 LIGHT=Colloid-Light
 
+BMS=/org/gnome/shell/extensions/blur-my-shell/applications
+# Window glass per mode (Blur my Shell): light windows need more see-through glass, or the frost hardly shows.
+glass() {
+    local opacity=$1 pipeline=$2
+    [ -d "$HOME/.local/share/gnome-shell/extensions/blur-my-shell@aunetx" ] \
+        || [ -d /usr/share/gnome-shell/extensions/blur-my-shell@aunetx ] || return 0
+    [ "$(dconf read $BMS/opacity)" = "$opacity" ] || dconf write $BMS/opacity "$opacity"
+    [ "$(dconf read $BMS/pipeline)" = "$pipeline" ] || dconf write $BMS/pipeline "$pipeline"
+}
+
 fix() {
     local scheme want now
     scheme=$(gsettings get org.gnome.desktop.interface color-scheme)
-    if [ "$scheme" = "'prefer-dark'" ]; then want=$DARK; else want=$LIGHT; fi
+    if [ "$scheme" = "'prefer-dark'" ]; then want=$DARK; glass 225 "'pipeline_frosted'"
+    else want=$LIGHT; glass 170 "'pipeline_frosted_light'"; fi
     now=$(gsettings get org.gnome.desktop.interface icon-theme)
     # Setting the same value again would fire another change event, so only write when different.
     [ "$now" = "'$want'" ] || gsettings set org.gnome.desktop.interface icon-theme "$want"
