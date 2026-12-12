@@ -1,0 +1,78 @@
+--- a/extension.js
++++ b/extension.js
+@@ -73,7 +73,7 @@
+ 		this.indicator = new ClipboardIndicator(this);
+ 		this.indicator.connectObject(
+ 			'open-dialog',
+-			() => this.clipboardDialog?.open(),
++			() => this.clipboardDialog?.open(true),
+ 			'clear-history',
+ 			(_, history) => this.entryTracker?.clear(history),
+ 			this,
+--- a/lib/ui/clipboardDialog.js
++++ b/lib/ui/clipboardDialog.js
+@@ -375,8 +375,11 @@
+ 		else this.close();
+ 	}
+ 
+-	open() {
++	open(fromPanel = false) {
+ 		if (this.opened || this._closing) return;
++		// local patch: the top-bar button drops the list down under the bar; the shortcut keeps the pointer popup
++		this._fromPanel = fromPanel;
++		this.updatePosition();
+ 		this._updateCursor = false;
+ 		this._nextCursor = this._cursor;
+ 		const grab = Main.pushModal(this, { actionMode: Shell.ActionMode.SYSTEM_MODAL });
+@@ -393,7 +396,10 @@
+ 		this._dialog.opacity = 0;
+ 		this.show();
+ 		const horizontal = this._orientation === Clutter.Orientation.HORIZONTAL;
+-		if (horizontal && this._dialog.y_align === Clutter.ActorAlign.START) {
++		if (this._fromPanel) {
++			this._dialog.translation_y = -6;
++			this._dialog.set_pivot_point(1, 0);
++		} else if (horizontal && this._dialog.y_align === Clutter.ActorAlign.START) {
+ 			this._dialog.translation_y = -6;
+ 			this._dialog.set_pivot_point(0.5, 0);
+ 		} else if (horizontal && this._dialog.y_align === Clutter.ActorAlign.END) {
+@@ -445,7 +451,10 @@
+ 				scaleY: 0.96,
+ 			};
+ 			const horizontal = this._orientation === Clutter.Orientation.HORIZONTAL;
+-			if (horizontal && this._dialog.y_align === Clutter.ActorAlign.START) {
++			if (this._fromPanel) {
++				easeArgs.translationY = -6;
++				this._dialog.set_pivot_point(1, 0);
++			} else if (horizontal && this._dialog.y_align === Clutter.ActorAlign.START) {
+ 				easeArgs.translationY = -6;
+ 				this._dialog.set_pivot_point(0.5, 0);
+ 			} else if (horizontal && this._dialog.y_align === Clutter.ActorAlign.END) {
+@@ -591,7 +600,7 @@
+ 	}
+ 
+ 	updatePosition() {
+-		const showAtPointer = this.ext.settings.get_boolean('show-at-pointer');
++		const showAtPointer = this.ext.settings.get_boolean('show-at-pointer') && !this._fromPanel;
+ 		this._orientation = this.ext.settings.get_enum('clipboard-orientation');
+ 		const positionVertical = this.ext.settings.get_enum('clipboard-position-vertical');
+ 		const positionHorizontal = this.ext.settings.get_enum('clipboard-position-horizontal');
+@@ -602,6 +611,9 @@
+ 		if (showAtPointer) {
+ 			this._dialog.x_align = Clutter.ActorAlign.CENTER;
+ 			this._dialog.y_align = Clutter.ActorAlign.CENTER;
++		} else if (this._fromPanel) {
++			this._dialog.x_align = Clutter.ActorAlign.END;
++			this._dialog.y_align = Clutter.ActorAlign.START;
+ 		} else {
+ 			this._dialog.x_align = (positionHorizontal + 1) % 4;
+ 			this._dialog.y_align = (positionVertical + 1) % 4;
+@@ -641,7 +653,7 @@
+ 	updateFitConstraint() {
+ 		// Update fit constraint position to current pointer position
+ 		const showAtPointer = this.ext.settings.get_boolean('show-at-pointer');
+-		if (!showAtPointer) return;
++		if (!showAtPointer || this._fromPanel) return;
+ 		const showAtCursor = this.ext.settings.get_boolean('show-at-cursor');
+ 		const [x, y] = (showAtCursor ? this._cursor : null) ?? global.get_pointer();
+ 		const ws = global.workspace_manager.get_active_workspace();
