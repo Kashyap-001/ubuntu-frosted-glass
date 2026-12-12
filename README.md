@@ -14,6 +14,8 @@ undoes it.
 | ![Text Editor and Settings side by side](screenshots/editor-settings.jpg) | ![Settings, Appearance page](screenshots/appearance.jpg) |
 | Text Editor and Settings in glass | Dark style, blue accent, Colloid icons |
 
+<p align="center"><img src="screenshots/menu.jpg" width="420" alt="Quick Settings menu in frosted glass"><br>Menus are frosted glass too</p>
+
 Wallpapers in the screenshots are not included (they belong to their artists): use your own.
 
 ## What you get
