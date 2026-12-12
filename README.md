@@ -32,7 +32,7 @@ Wallpapers in the screenshots are not included (they belong to their artists): u
 | **Search (Super+Space)** | [Albert](https://github.com/albertlauncher/albert) with a matching *Charcoal Glass* theme: apps, files, calculator (units and currencies), lock/log out/shut down, web search, links, Obsidian notes. A separate app, so it can never crash your desktop. |
 | **Clipboard (Super+V)** | [Copyous](https://github.com/boerdereinar/copyous): Windows-style history with pinning and images (screenshots included); click pastes. The top-bar button drops the list down under the bar. |
 | **Snappier desktop** | [Just Perfection](https://gitlab.gnome.org/jrahmatzadeh/just-perfection): animations ~40% faster, desktop (not overview) after login. Compact floating dock. |
-| **Light and dark** | Ubuntu's Dark Style button resets icons to Yaru; a tiny watcher (Rust, ~7 MB) puts Colloid back in either mode. |
+| **Light and dark** | Ubuntu's Dark Style button resets icons to Yaru; a tiny watcher (Rust, ~7 MB) puts Colloid back in either mode, and makes window glass more see-through in light mode so the frost still shows. |
 | **Wallpaper slideshow** | Put pictures in `~/Pictures/Wallpapers`: they rotate every 30 minutes with a 5-second fade, on the desktop and lock screen. No pictures? It rotates Ubuntu's own built-in wallpapers instead (dark and colourful ones). Added pictures later? Run `scripts/make-slideshow`. |
 | **Firefox** | Optional [firefox-gnome-theme](https://github.com/rafaelmardojai/firefox-gnome-theme) so Firefox matches the rest (CSS only). |
 
@@ -55,7 +55,7 @@ Then log out and back in once.
 | `--no-patch` | keep Copyous's top-bar button as a popup |
 
 **Icon watcher:** the installer downloads the ready-made Rust watcher (290 KB, ~7 MB in memory) from the
-[v1.0.1 release](https://github.com/Kashyap-001/ubuntu-frosted-glass/releases/tag/v1.0.1) and only uses it if its
+[v1.1.0 release](https://github.com/Kashyap-001/ubuntu-frosted-glass/releases/tag/v1.1.0) and only uses it if its
 SHA-256 matches the one written in `install.sh`. No Rust needed. If that fails (no internet, not a 64-bit Intel/AMD
 PC), it builds `icon-theme-follow/` with `cargo` when Rust is installed, else uses an equivalent shell version.
 

@@ -13,6 +13,12 @@ BK=${1:-$STATE/latest-backup}
 BK=$(readlink -f "$BK")
 echo "Restoring settings from $BK"
 
+# Stop the watcher first, or it would put Colloid back while the old settings return.
+echo "+ remove the icon watcher"
+systemctl --user disable --now icon-theme-follow.service 2>/dev/null || true
+rm -f "$HOME/.config/systemd/user/icon-theme-follow.service" "$HOME/.local/bin/icon-theme-follow"
+systemctl --user daemon-reload
+
 for f in "$BK"/_*.dconf; do
     path=$(basename "$f" .dconf | tr '_' '/')
     echo "+ restore $path"
@@ -27,10 +33,6 @@ for e in blur-my-shell@aunetx just-perfection-desktop@just-perfection copyous@bo
     grep -q "$e" "$BK/enabled-extensions" 2>/dev/null || gnome-extensions disable "$e" 2>/dev/null || true
 done
 
-echo "+ remove the icon watcher"
-systemctl --user disable --now icon-theme-follow.service 2>/dev/null || true
-rm -f "$HOME/.config/systemd/user/icon-theme-follow.service" "$HOME/.local/bin/icon-theme-follow"
-systemctl --user daemon-reload
 
 echo "+ stop Albert starting at login"
 rm -f "$HOME/.config/autostart/albert.desktop"
