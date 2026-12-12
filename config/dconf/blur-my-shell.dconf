@@ -1,0 +1,31 @@
+[/]
+pipelines={'pipeline_default': {'name': <'Default'>, 'effects': <[<{'type': <'dual_kawase_blur'>, 'id': <'effect_000000000000'>, 'params': <{'unscaled_radius': <30>, 'brightness': <0.59999999999999998>}>}>]>}, 'pipeline_default_light': {'name': <'Default (Light mode)'>, 'effects': <[<{'type': <'dual_kawase_blur'>, 'id': <'effect_default_light_blur'>, 'params': <{'unscaled_radius': <30>, 'brightness': <1>}>}>, <{'type': <'color'>, 'id': <'effect_default_light_color'>, 'params': <{'color': <(1.0, 1.0, 1.0, 0.5)>, 'blend_mode': <3>}>}>]>}, 'pipeline_liquid_glass': {'name': <'Liquid Glass'>, 'effects': <[<{'type': <'luminosity'>, 'id': <'effect_liquid_glass_luminosity'>, 'params': <{'saturation_multiplicator': <1.1000000000000001>}>}>, <{'type': <'refraction'>, 'id': <'effect_liquid_glass_refraction'>, 'params': <{'tint': <0>}>}>, <{'type': <'noise'>, 'id': <'effect_liquid_glass_noise'>, 'params': <{'noise': <0.10000000000000001>}>}>]>}, 'pipeline_vapor_glass': {'name': <'Vapor Glass'>, 'effects': <[<{'type': <'luminosity'>, 'id': <'effect_vapor_glass_luminosity'>, 'params': <{'saturation_multiplicator': <1.1000000000000001>}>}>, <{'type': <'wave'>, 'id': <'effect_vapor_glass_wave'>}>, <{'type': <'refraction'>, 'id': <'effect_vapor_glass_refraction'>, 'params': <{'tint': <0>}>}>, <{'type': <'noise'>, 'id': <'effect_vapor_glass_noise'>, 'params': <{'noise': <0.10000000000000001>}>}>]>}, 'pipeline_classic_light_background': {'name': <'Classic Light Background'>, 'effects': <[<{'type': <'dual_kawase_blur'>, 'id': <'effect_classic_light_blur'>, 'params': <{'unscaled_radius': <30>, 'brightness': <0.59999999999999998>}>}>, <{'type': <'color'>, 'id': <'effect_classic_light_color'>, 'params': <{'color': <(1.0, 1.0, 1.0, 0.25)>, 'blend_mode': <17>}>}>]>}, 'pipeline_classic_dark_background': {'name': <'Classic Dark Background'>, 'effects': <[<{'type': <'dual_kawase_blur'>, 'id': <'effect_classic_dark_blur'>, 'params': <{'unscaled_radius': <30>, 'brightness': <0.59999999999999998>}>}>, <{'type': <'color'>, 'id': <'effect_classic_dark_color'>, 'params': <{'color': <(0.40000000000000002, 0.40000000000000002, 0.40000000000000002, 0.34999999999999998)>, 'blend_mode': <17>}>}>]>}, 'pipeline_frosted': {'name': <'Frosted Glass'>, 'effects': <[<{'type': <'dual_kawase_blur'>, 'id': <'effect_frosted_blur'>, 'params': <{'unscaled_radius': <45>, 'brightness': <0.80000000000000004>}>}>, <{'type': <'luminosity'>, 'id': <'effect_frosted_lum'>, 'params': <{'saturation_multiplicator': <1.3>}>}>, <{'type': <'noise'>, 'id': <'effect_frosted_noise'>, 'params': <{'noise': <0.12>, 'lightness': <1.0>}>}>]>}}
+settings-version=10
+
+[appfolder]
+pipeline='pipeline_frosted'
+
+[applications]
+blur=true
+dynamic-opacity=false
+enable-all=false
+opacity=225
+pipeline='pipeline_frosted'
+static-blur=true
+whitelist=['org.gnome.Ptyxis', 'org.gnome.Nautilus', 'org.gnome.Settings', 'org.gnome.Software', 'org.gnome.TextEditor', 'org.gnome.Calculator', 'net.nokyan.Resources', 'org.gnome.clocks', 'org.gnome.Characters', 'albert']
+
+[dash-to-dock]
+pipeline='pipeline_frosted'
+style-dash-to-dock=0
+
+[overview]
+pipeline='pipeline_frosted'
+
+[panel]
+pipeline='pipeline_frosted'
+style-panel=0
+
+[popup]
+pipeline='pipeline_frosted'
+screenshot-corner-radius=36
+static-blur=true

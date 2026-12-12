@@ -1,0 +1,46 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""Build a GNOME wallpaper slideshow from a folder of pictures and set it as the wallpaper.
+
+Usage: make-slideshow [FOLDER] [MINUTES]
+  FOLDER   pictures to rotate (default: ~/Pictures/Wallpapers)
+  MINUTES  time per picture (default: 30); each change fades over 5 seconds
+
+Re-run it after adding or removing pictures. Part of ubuntu-frosted-glass (GPL-3.0-or-later).
+"""
+import os
+import subprocess
+import sys
+from xml.sax.saxutils import escape
+
+folder = os.path.expanduser(sys.argv[1] if len(sys.argv) > 1 else '~/Pictures/Wallpapers')
+minutes = float(sys.argv[2]) if len(sys.argv) > 2 else 30.0
+out = os.path.expanduser('~/.local/share/backgrounds/ubuntu-frosted-glass-slideshow.xml')
+
+files = sorted(os.path.join(folder, f) for f in os.listdir(folder)
+               if f.lower().endswith(('.jpg', '.jpeg', '.png', '.webp')))
+if not files:
+    sys.exit(f'No pictures (.jpg .png .webp) in {folder}: nothing changed.')
+
+fade = 5.0
+xml = ['<?xml version="1.0" encoding="UTF-8"?>', '<background>',
+       '  <starttime><year>2026</year><month>1</month><day>1</day>'
+       '<hour>0</hour><minute>0</minute><second>0</second></starttime>']
+for i, f in enumerate(files):
+    nxt = files[(i + 1) % len(files)]
+    xml.append(f'  <static><duration>{minutes * 60 - fade}</duration><file>{escape(f)}</file></static>')
+    xml.append(f'  <transition type="overlay"><duration>{fade}</duration>'
+               f'<from>{escape(f)}</from><to>{escape(nxt)}</to></transition>')
+xml.append('</background>')
+
+os.makedirs(os.path.dirname(out), exist_ok=True)
+with open(out, 'w') as fh:
+    fh.write('\n'.join(xml) + '\n')
+
+uri = 'file://' + out
+for schema, key in (('org.gnome.desktop.background', 'picture-uri'),
+                    ('org.gnome.desktop.background', 'picture-uri-dark'),
+                    ('org.gnome.desktop.screensaver', 'picture-uri')):
+    subprocess.run(['gsettings', 'set', schema, key, uri], check=True)
+subprocess.run(['gsettings', 'set', 'org.gnome.desktop.background', 'picture-options', 'zoom'], check=True)
+print(f'Slideshow: {len(files)} pictures, {minutes:g} min each -> {out}')

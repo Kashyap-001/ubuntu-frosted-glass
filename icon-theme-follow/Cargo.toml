@@ -1,0 +1,17 @@
+[package]
+name = "icon-theme-follow"
+version = "1.0.0"
+edition = "2021"
+license = "GPL-3.0-or-later"
+description = "Keeps your icon theme when GNOME switches light/dark (undoes Ubuntu's Yaru reset)"
+
+[dependencies]
+gio = "0.22"
+
+# Small, fast binary: it runs all the time in the background.
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"

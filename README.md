@@ -1,0 +1,83 @@
+# ubuntu-frosted-glass
+
+A clean **frosted-glass** look for **Ubuntu 26.04 (GNOME 50)**, plus a few tools that make
+it feel premium: Spotlight-style search, a Windows-style clipboard (Win+V) and a rotating
+wallpaper slideshow. One script installs everything from its official source; one script
+undoes it.
+
+> Screenshot: `docs/screenshot.png` (add your own).
+
+## What you get
+
+| | |
+|---|---|
+| **Frosted glass** | Top bar, dock, menus, notifications, overview and app windows (Terminal, Files, Settings, Software, Text Editor, Calculator, Resources, Clocks, Characters) get a soft frosted blur with a little grain, via [Blur my Shell](https://github.com/aunetx/blur-my-shell). Static blur only: it costs no GPU time while you work. |
+| **Colours and type** | Dark mode, blue accent, Yaru blue dark theme, [Colloid](https://github.com/vinceliuice/Colloid-icon-theme) icons, [Bibata](https://github.com/ful1e5/Bibata_Cursor) Modern Ice cursor, [IBM Plex Sans](https://github.com/IBM/plex) 10.5. |
+| **Search (Super+Space)** | [Albert](https://github.com/albertlauncher/albert) with a matching *Charcoal Glass* theme: apps, files, calculator (units and currencies), lock/log out/shut down, web search, links, Obsidian notes. A separate app, so it can never crash your desktop. |
+| **Clipboard (Super+V)** | [Copyous](https://github.com/boerdereinar/copyous): Windows-style history with pinning and images (screenshots included); click pastes. The top-bar button drops the list down under the bar. |
+| **Snappier desktop** | [Just Perfection](https://gitlab.gnome.org/jrahmatzadeh/just-perfection): animations ~40% faster, desktop (not overview) after login. Compact floating dock. |
+| **Light and dark** | Ubuntu's Dark Style button resets icons to Yaru; a tiny watcher (Rust, ~4 MB) puts Colloid back in either mode. |
+| **Wallpaper slideshow** | Put pictures in `~/Pictures/Wallpapers`: they rotate every 30 minutes with a 5-second fade, on the desktop and lock screen. |
+| **Firefox** | Optional [firefox-gnome-theme](https://github.com/rafaelmardojai/firefox-gnome-theme) so Firefox matches the rest (CSS only). |
+
+## Install
+
+```bash
+git clone https://github.com/Kashyap-001/ubuntu-frosted-glass.git
+cd ubuntu-frosted-glass
+./install.sh --dry-run   # see every step first, nothing changes
+./install.sh             # asks for your password once (fonts, cursor, Albert); click Install on 3 dialogs
+```
+
+Then log out and back in once.
+
+| Option | Effect |
+|---|---|
+| `--no-apt` | skip everything that needs sudo (fonts, cursor, Albert) |
+| `--no-albert` | no Super+Space search |
+| `--no-firefox` | leave Firefox alone |
+| `--no-patch` | keep Copyous's top-bar button as a popup |
+
+**Rust (optional):** with `cargo` installed (`sudo apt install rustup && rustup default stable`), the icon
+watcher is built from `icon-theme-follow/` as a single ~4 MB process. Without it, an equivalent
+shell version is used.
+
+## Undo
+
+```bash
+./uninstall.sh
+```
+
+Your previous settings are saved before anything changes (`~/.local/share/ubuntu-frosted-glass/backup-*`);
+`uninstall.sh` puts them back, switches the three extensions off and removes the watcher and
+Albert's autostart. It prints the commands to remove the packages and icons too.
+
+## Notes
+
+- **Requirements:** Ubuntu 26.04, GNOME 50, Wayland or X11. Other GNOME 48+ systems may work; the
+  installer warns first.
+- **Performance:** everything that runs all the time is compiled (GNOME, Albert, the watcher) or a GNOME
+  extension; together the additions use about 120 MB of RAM and 0% CPU when idle.
+- **Several keyboard layouts?** Super+Space switches layouts then, so Albert uses Alt+Space.
+- **Copyous updates** replace the patched files: run `./install.sh --no-apt` again, then log out and in.
+- **Wallpapers are not included**: use your own pictures (and respect their copyright).
+- Albert can't search individual GNOME Settings pages or switch windows on Wayland.
+
+## Credits and licenses
+
+Copyright (C) 2026 Kashyap-001. This repository (scripts, settings, the Charcoal Glass theme, the
+watcher and the Copyous patch) is free software under the **GNU GPL v3.0 or later** ([LICENSE](LICENSE)):
+you may use, change and share it, and shared changed versions must stay under the GPL. Everything else is
+downloaded from its official source and keeps its own license:
+
+| Project | License |
+|---|---|
+| [Blur my Shell](https://github.com/aunetx/blur-my-shell) | GPL-3.0 |
+| [Copyous](https://github.com/boerdereinar/copyous) | GPL-3.0 |
+| [Just Perfection](https://gitlab.gnome.org/jrahmatzadeh/just-perfection) | GPL-3.0 |
+| [Colloid icon theme](https://github.com/vinceliuice/Colloid-icon-theme) | GPL-3.0 |
+| [Bibata cursor](https://github.com/ful1e5/Bibata_Cursor) | GPL-3.0 |
+| [Yaru](https://github.com/ubuntu/yaru) | GPL-3.0 / CC-BY-SA |
+| [IBM Plex](https://github.com/IBM/plex) | OFL-1.1 |
+| [Albert](https://github.com/albertlauncher/albert) | its own license |
+| [firefox-gnome-theme](https://github.com/rafaelmardojai/firefox-gnome-theme) | Unlicense |
