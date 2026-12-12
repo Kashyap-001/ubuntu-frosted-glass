@@ -96,13 +96,17 @@ Albert's autostart. It prints the commands to remove the packages and icons too.
 
 Not included in this repo: they belong to their artists. Where they came from, as far as known:
 
-| Screenshot | Wallpaper | Source |
+| Screenshot | Wallpaper | Credit |
 |---|---|---|
 | desktop | Blue forest temple | Artist unknown |
-| terminal | Sky ships over clouds | File name matches [WallpaperAccess: Anime Desktop](https://wallpaperaccess.com/anime-desktop) (image 745843) |
-| appearance | Cherry-blossom gate | [wallup.net](https://wallup.net) (credited in the file); file name matches [WallpaperAccess: Anime Desktop](https://wallpaperaccess.com/anime-desktop) (image 746007) |
-| search, menu | Butterfly at night | [wallup.net](https://wallup.net) (credited in the file); file name matches [WallpaperAccess: Anime Desktop](https://wallpaperaccess.com/anime-desktop) (image 745840) |
-| editor-settings | Night scene (behind the glass) | AI image credited to "dreamsofbooks" in the file; source unknown |
+| terminal | Sky ships over clouds | Artist unknown |
+| appearance | Cherry-blossom gate | [wallup.net](https://wallup.net) (credited in the file) |
+| search, menu | Butterfly at night | [wallup.net](https://wallup.net) (credited in the file) |
+| editor-settings | Night scene (behind the glass) | AI image credited to "dreamsofbooks" in the file |
+
+Some of these, and many more in the same style, are in
+[WallpaperAccess: Anime Desktop](https://wallpaperaccess.com/anime-desktop). Download the ones you like into
+`~/Pictures/Wallpapers`, then run `./scripts/make-slideshow`.
 
 ## Credits and licenses
 
