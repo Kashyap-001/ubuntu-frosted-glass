@@ -1,0 +1,23 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+name: check
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  scripts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Shell scripts (shellcheck)
+        run: shellcheck -S warning install.sh uninstall.sh scripts/icon-theme-follow.sh
+      - name: Python script parses
+        run: python3 -c "import ast; ast.parse(open('scripts/make-slideshow').read())"
+  watcher:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: GLib headers
+        run: sudo apt-get update && sudo apt-get install -y libglib2.0-dev
+      - name: Test and build the Rust watcher
+        working-directory: icon-theme-follow
+        run: cargo test --locked && cargo build --release --locked
