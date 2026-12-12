@@ -25,6 +25,11 @@ fn fix(s: &gio::Settings, dark: &str, light: &str) {
 }
 
 fn main() {
+    if std::env::args().nth(1).as_deref() == Some("--version") {
+        // Lets the installer check that a downloaded binary runs on this system.
+        println!("icon-theme-follow {}", env!("CARGO_PKG_VERSION"));
+        return;
+    }
     let mut args = std::env::args().skip(1);
     // Leaked once at start-up: the strings live for the whole (endless) run.
     let dark: &'static str = args.next().unwrap_or_else(|| "Colloid-Dark".into()).leak();
