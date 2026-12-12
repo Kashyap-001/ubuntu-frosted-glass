@@ -31,7 +31,8 @@ EXTS=(blur-my-shell@aunetx just-perfection-desktop@just-perfection copyous@boerd
 DCONF_PATHS=(/org/gnome/desktop/interface/ /org/gnome/desktop/background/ /org/gnome/desktop/screensaver/
              /org/gnome/desktop/wm/keybindings/ /org/gnome/settings-daemon/plugins/media-keys/
              /org/gnome/shell/extensions/blur-my-shell/ /org/gnome/shell/extensions/just-perfection/
-             /org/gnome/shell/extensions/copyous/ /org/gnome/shell/extensions/dash-to-dock/)
+             /org/gnome/shell/extensions/copyous/ /org/gnome/shell/extensions/dash-to-dock/
+             /org/gnome/shell/keybindings/)
 STATE=$HOME/.local/share/ubuntu-frosted-glass
 
 # ---------------------------------------------------------------- checks
@@ -120,6 +121,8 @@ load /org/gnome/shell/extensions/blur-my-shell/ blur-my-shell.dconf
 load /org/gnome/shell/extensions/just-perfection/ just-perfection.dconf
 load /org/gnome/shell/extensions/copyous/ copyous.dconf
 load /org/gnome/shell/extensions/dash-to-dock/ dash-to-dock.dconf
+echo "+ free Super+V for the clipboard (GNOME's notification list keeps Super+M)"
+[ "$DRY" = 1 ] || gsettings set org.gnome.shell.keybindings toggle-message-tray "['<Super>m']"
 
 # ---------------------------------------------------------------- 6. copyous patch
 if [ "$PATCH" = 1 ]; then
