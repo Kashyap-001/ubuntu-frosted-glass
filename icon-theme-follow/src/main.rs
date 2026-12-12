@@ -8,6 +8,10 @@
 //! Usage: icon-theme-follow [DARK_THEME] [LIGHT_THEME]   (default: Colloid-Dark Colloid-Light)
 
 use gio::prelude::*;
+use std::time::Duration;
+
+/// How long to wait after a change before putting the icon theme back.
+const SETTLE: Duration = Duration::from_secs(2);
 
 /// The icon theme that belongs to a colour scheme.
 fn wanted<'a>(color_scheme: &str, dark: &'a str, light: &'a str) -> &'a str {
@@ -37,7 +41,12 @@ fn main() {
 
     let s = gio::Settings::new("org.gnome.desktop.interface");
     for key in ["color-scheme", "icon-theme"] {
-        s.connect_changed(Some(key), move |s, _| fix(s, dark, light));
+        s.connect_changed(Some(key), move |s, _| {
+            // Answer only after GNOME has applied the change: a second theme change within a fraction
+            // of a second can leave GNOME Shell drawing the first theme (Yaru icons) for good.
+            let s = s.clone();
+            gio::glib::timeout_add_local_once(SETTLE, move || fix(&s, dark, light));
+        });
     }
     // Read the keys after connecting: GSettings only reports changes of keys read while a handler is attached.
     fix(&s, dark, light);

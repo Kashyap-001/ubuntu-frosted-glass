@@ -135,11 +135,11 @@ fi
 # ---------------------------------------------------------------- 7. icon watcher
 say "7/9 Icon watcher: keeps Colloid icons when you switch light/dark (Ubuntu resets them to Yaru)"
 BIN=$HOME/.local/bin/icon-theme-follow; got=0
-# 1) Ready-made Rust binary from this repo's v1.0.0 release, refused unless its SHA-256 matches.
-REL=https://github.com/Kashyap-001/ubuntu-frosted-glass/releases/download/v1.0.0/icon-theme-follow-x86_64-linux
-SHA=41899ce444857576c30e88965ac887d41f71496c3c7eeda2ec620b01a1c1fe17
+# 1) Ready-made Rust binary from this repo's v1.0.1 release, refused unless its SHA-256 matches.
+REL=https://github.com/Kashyap-001/ubuntu-frosted-glass/releases/download/v1.0.1/icon-theme-follow-x86_64-linux
+SHA=5c471977860d8b0e58ba69670efe5f54e7158a9c60e407d2e44ccb82d185d330
 if [ "$(uname -m)" = x86_64 ]; then
-    echo "+ download the Rust watcher (290 KB) from the v1.0.0 release and check its SHA-256"
+    echo "+ download the Rust watcher (290 KB) from the v1.0.1 release and check its SHA-256"
     if [ "$DRY" = 1 ]; then got=1
     else
         tmp=$(mktemp "$STATE/watcher.XXXXXX")

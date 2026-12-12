@@ -51,7 +51,7 @@ Then log out and back in once.
 | `--no-patch` | keep Copyous's top-bar button as a popup |
 
 **Icon watcher:** the installer downloads the ready-made Rust watcher (290 KB, ~7 MB in memory) from the
-[v1.0.0 release](https://github.com/Kashyap-001/ubuntu-frosted-glass/releases/tag/v1.0.0) and only uses it if its
+[v1.0.1 release](https://github.com/Kashyap-001/ubuntu-frosted-glass/releases/tag/v1.0.1) and only uses it if its
 SHA-256 matches the one written in `install.sh`. No Rust needed. If that fails (no internet, not a 64-bit Intel/AMD
 PC), it builds `icon-theme-follow/` with `cargo` when Rust is installed, else uses an equivalent shell version.
 
