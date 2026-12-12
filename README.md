@@ -1,5 +1,9 @@
 # ubuntu-frosted-glass
 
+[![check](https://github.com/Kashyap-001/ubuntu-frosted-glass/actions/workflows/check.yml/badge.svg)](https://github.com/Kashyap-001/ubuntu-frosted-glass/actions/workflows/check.yml)
+[![License: GPL-3.0](https://img.shields.io/github/license/Kashyap-001/ubuntu-frosted-glass)](LICENSE)
+[![Latest release](https://img.shields.io/github/v/release/Kashyap-001/ubuntu-frosted-glass)](https://github.com/Kashyap-001/ubuntu-frosted-glass/releases/latest)
+
 A clean **frosted-glass** look for **Ubuntu 26.04 (GNOME 50)**, plus a few tools that make
 it feel premium: Spotlight-style search, a Windows-style clipboard (Win+V) and a rotating
 wallpaper slideshow. One script installs everything from its official source; one script
@@ -110,7 +114,8 @@ Some of these, and many more in the same style, are in
 
 ## Contributing
 
-Bug reports and pull requests are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md).
+Bug reports and pull requests are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md). Questions and your own
+screenshots go in [Discussions](https://github.com/Kashyap-001/ubuntu-frosted-glass/discussions).
 
 ## Credits and licenses
 
