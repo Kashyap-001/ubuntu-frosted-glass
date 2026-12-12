@@ -134,15 +134,35 @@ fi
 
 # ---------------------------------------------------------------- 7. icon watcher
 say "7/9 Icon watcher: keeps Colloid icons when you switch light/dark (Ubuntu resets them to Yaru)"
-if command -v cargo >/dev/null; then
-    # Rust build: one small process (~4 MB). Build output stays in ~/.cache, out of this folder.
+BIN=$HOME/.local/bin/icon-theme-follow; got=0
+# 1) Ready-made Rust binary from this repo's v1.0.0 release, refused unless its SHA-256 matches.
+REL=https://github.com/Kashyap-001/ubuntu-frosted-glass/releases/download/v1.0.0/icon-theme-follow-x86_64-linux
+SHA=41899ce444857576c30e88965ac887d41f71496c3c7eeda2ec620b01a1c1fe17
+if [ "$(uname -m)" = x86_64 ]; then
+    echo "+ download the Rust watcher (290 KB) from the v1.0.0 release and check its SHA-256"
+    if [ "$DRY" = 1 ]; then got=1
+    else
+        tmp=$(mktemp "$STATE/watcher.XXXXXX")
+        if curl -fsSL "$REL" -o "$tmp" && echo "$SHA  $tmp" | sha256sum -c --status \
+            && chmod +x "$tmp" && "$tmp" --version >/dev/null 2>&1; then
+            install -Dm755 "$tmp" "$BIN"; got=1
+        else
+            warn "Ready-made watcher not usable here (download, checksum or start failed): trying the next way."
+        fi
+        rm -f "$tmp"
+    fi
+fi
+# 2) Build it, if Rust is installed. Build output stays in ~/.cache, out of this folder.
+if [ "$got" = 0 ] && command -v cargo >/dev/null; then
     export CARGO_TARGET_DIR=$HOME/.cache/ubuntu-frosted-glass/target
     run cargo build --release --locked --manifest-path "$HERE/icon-theme-follow/Cargo.toml" \
         || run cargo build --release --manifest-path "$HERE/icon-theme-follow/Cargo.toml"
-    run install -Dm755 "$CARGO_TARGET_DIR/release/icon-theme-follow" "$HOME/.local/bin/icon-theme-follow"
-else
-    echo "  Rust (cargo) not found: using the shell version (works the same, ~15 MB)."
-    run install -Dm755 "$HERE/scripts/icon-theme-follow.sh" "$HOME/.local/bin/icon-theme-follow"
+    run install -Dm755 "$CARGO_TARGET_DIR/release/icon-theme-follow" "$BIN"; got=1
+fi
+# 3) Shell version: same job, more memory.
+if [ "$got" = 0 ]; then
+    echo "  using the shell version (works the same, ~15 MB)."
+    run install -Dm755 "$HERE/scripts/icon-theme-follow.sh" "$BIN"
 fi
 run install -Dm644 "$HERE/systemd/icon-theme-follow.service" "$HOME/.config/systemd/user/icon-theme-follow.service"
 run systemctl --user daemon-reload
