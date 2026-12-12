@@ -108,6 +108,10 @@ Some of these, and many more in the same style, are in
 [WallpaperAccess: Anime Desktop](https://wallpaperaccess.com/anime-desktop). Download the ones you like into
 `~/Pictures/Wallpapers`, then run `./scripts/make-slideshow`.
 
+## Contributing
+
+Bug reports and pull requests are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ## Credits and licenses
 
 Copyright (C) 2026 Kashyap-001. This repository (scripts, settings, the Charcoal Glass theme, the
