@@ -5,7 +5,16 @@ it feel premium: Spotlight-style search, a Windows-style clipboard (Win+V) and a
 wallpaper slideshow. One script installs everything from its official source; one script
 undoes it.
 
-> Screenshot: `docs/screenshot.png` (add your own).
+![Desktop: frosted top bar and dock](screenshots/desktop.jpg)
+
+| | |
+|---|---|
+| ![Terminal glass with system info](screenshots/terminal.jpg) | ![Albert search (Super+Space) over glass apps](screenshots/search.jpg) |
+| Terminal: frosted glass, readable text | Search anything: Super+Space |
+| ![Text Editor and Settings side by side](screenshots/editor-settings.jpg) | ![Settings, Appearance page](screenshots/appearance.jpg) |
+| Text Editor and Settings in glass | Dark style, blue accent, Colloid icons |
+
+Wallpapers in the screenshots are not included (they belong to their artists): use your own.
 
 ## What you get
 
