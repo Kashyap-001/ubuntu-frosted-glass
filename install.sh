@@ -53,7 +53,8 @@ for p in "${DCONF_PATHS[@]}"; do
     echo "+ dconf dump $p > $f"; [ "$DRY" = 1 ] || dconf dump "$p" > "$f"
 done
 echo "+ save enabled extensions"; [ "$DRY" = 1 ] || gsettings get org.gnome.shell enabled-extensions > "$BK/enabled-extensions"
-[ "$DRY" = 1 ] || ln -sfn "$BK" "$STATE/latest-backup"
+# Uninstall restores the backup from before the FIRST install: a re-run would back up the glass look itself.
+[ "$DRY" = 1 ] || [ -e "$STATE/latest-backup" ] || ln -sfn "$BK" "$STATE/latest-backup"
 
 # ---------------------------------------------------------------- 2. packages (sudo)
 if [ "$APT" = 1 ]; then
@@ -163,9 +164,12 @@ fi
 # 2) Build it, if Rust is installed. Build output stays in ~/.cache, out of this folder.
 if [ "$got" = 0 ] && command -v cargo >/dev/null; then
     export CARGO_TARGET_DIR=$HOME/.cache/ubuntu-frosted-glass/target
-    run cargo build --release --locked --manifest-path "$HERE/icon-theme-follow/Cargo.toml" \
-        || run cargo build --release --manifest-path "$HERE/icon-theme-follow/Cargo.toml"
-    run install -Dm755 "$CARGO_TARGET_DIR/release/icon-theme-follow" "$BIN"; got=1
+    M=$HERE/icon-theme-follow/Cargo.toml
+    if run cargo build --release --locked --manifest-path "$M" || run cargo build --release --manifest-path "$M"; then
+        run install -Dm755 "$CARGO_TARGET_DIR/release/icon-theme-follow" "$BIN"; got=1
+    else
+        warn "Building the watcher failed (it needs: sudo apt install libglib2.0-dev pkg-config)."
+    fi
 fi
 # 3) Shell version: same job, more memory.
 if [ "$got" = 0 ]; then
@@ -265,5 +269,6 @@ if [ "$FIREFOX" = 1 ]; then
 fi
 
 say "Done"
-echo "Backup of your previous settings: $BK  (undo everything: ./uninstall.sh)"
+echo "Backup of this run: $BK"
+echo "Undo everything: ./uninstall.sh (puts back your settings from before the first install)"
 echo "Log out and back in once, so every extension and the Copyous patch load fresh."

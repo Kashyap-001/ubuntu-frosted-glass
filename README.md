@@ -82,7 +82,7 @@ Settings > Appearance > pick it.
 ```
 
 Your previous settings are saved before anything changes (`~/.local/share/ubuntu-frosted-glass/backup-*`);
-`uninstall.sh` puts them back, switches the three extensions off and removes the watcher and
+`uninstall.sh` puts back the ones from before your first install (running `install.sh` again is safe), switches the three extensions off and removes the watcher and
 Albert's autostart. It prints the commands to remove the packages and icons too.
 
 ## Notes

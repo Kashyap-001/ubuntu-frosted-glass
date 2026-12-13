@@ -4,7 +4,7 @@
 # extensions off, removes the icon watcher and Albert's autostart. Packages and icon files are kept
 # (commands to remove them are printed at the end).
 #
-# Usage: ./uninstall.sh [BACKUP_FOLDER]   (default: the most recent backup)
+# Usage: ./uninstall.sh [BACKUP_FOLDER]   (default: the backup from before the first install)
 set -euo pipefail
 
 STATE=$HOME/.local/share/ubuntu-frosted-glass
@@ -37,6 +37,7 @@ done
 echo "+ stop Albert starting at login"
 rm -f "$HOME/.config/autostart/albert.desktop"
 [ -f "$BK/albert-config" ] && cp "$BK/albert-config" "$HOME/.config/albert/config"
+rm -f "$STATE/latest-backup"   # the next install backs up the settings you have then
 
 echo
 echo "Done. Log out and back in once."
