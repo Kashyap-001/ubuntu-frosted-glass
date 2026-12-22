@@ -3,6 +3,7 @@
 [![check](https://github.com/Kashyap-001/ubuntu-frosted-glass/actions/workflows/check.yml/badge.svg)](https://github.com/Kashyap-001/ubuntu-frosted-glass/actions/workflows/check.yml)
 [![License: GPL-3.0](https://img.shields.io/github/license/Kashyap-001/ubuntu-frosted-glass)](LICENSE)
 [![Latest release](https://img.shields.io/github/v/release/Kashyap-001/ubuntu-frosted-glass)](https://github.com/Kashyap-001/ubuntu-frosted-glass/releases/latest)
+[![Awesome Rice](https://raw.githubusercontent.com/zemmsoares/awesome-rices/main/assets/awesome-rice-badge.svg)](https://github.com/zemmsoares/awesome-rices#kashyap-001)
 
 A clean **frosted-glass** look for **Ubuntu 26.04 (GNOME 50)**, plus a few tools that make
 it feel premium: Spotlight-style search, a Windows-style clipboard (Win+V) and a rotating
